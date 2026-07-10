@@ -71,7 +71,7 @@ export function ProfileMenu() {
         aria-label="Profilinställningar"
         className={cn(
           "flex h-9 w-9 items-center justify-center rounded-full bg-[#e8e8ed] text-[#86868b] transition-colors hover:bg-[#dcdce3]",
-          open && "ring-2 ring-[#0071e3]/30"
+          open && "ring-2 ring-[#2B328C]/25"
         )}
       >
         <IconUser className="h-5 w-5" />

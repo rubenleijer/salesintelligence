@@ -7,34 +7,46 @@ import { IconChart, IconHome } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/seller", label: "CRM", icon: IconHome },
-  { href: "/seller/crm/new", label: "Ny kund", icon: IconChart },
+  { href: "/seller", label: "Översikt", icon: IconHome },
+  { href: "/seller/crm", label: "CRM", icon: IconChart },
 ];
 
 export function SellerNav() {
   const pathname = usePathname();
 
+  function isActive(href: string) {
+    if (href === "/seller") return pathname === "/seller";
+    if (href === "/seller/crm") {
+      return pathname === "/seller/crm" || pathname.startsWith("/seller/crm/");
+    }
+    return pathname.startsWith(href);
+  }
+
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-8">
-          <Link href="/seller" className="text-[17px] font-semibold text-[#1d1d1f]">
-            Sales Intelligence
+      <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/95 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-3.5 md:px-8">
+          <Link href="/seller" className="flex items-baseline gap-2">
+            <span className="text-[17px] font-semibold tracking-tight text-[#151414]">
+              Sales Intelligence
+            </span>
+            <span className="hidden text-[11px] font-medium uppercase tracking-[0.12em] text-[#767574] sm:inline">
+              Acord
+            </span>
           </Link>
-          <nav className="hidden items-center gap-2 md:flex">
+          <nav className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => {
-              const active =
-                item.href === "/seller"
-                  ? pathname === "/seller"
-                  : pathname.startsWith(item.href);
+              const active = isActive(item.href);
               const Icon = item.icon;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium",
-                    active ? "bg-[#5856d6] text-white" : "text-[#86868b] hover:text-[#1d1d1f]"
+                    "flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium transition-colors",
+                    active
+                      ? "bg-[#151414] text-white"
+                      : "text-[#767574] hover:bg-black/[0.04] hover:text-[#151414]"
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -47,25 +59,21 @@ export function SellerNav() {
         </div>
       </header>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-black/[0.06] bg-white/90 backdrop-blur-xl md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-black/[0.06] bg-white/95 backdrop-blur-xl md:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-around px-2 pb-[env(safe-area-inset-bottom)] pt-1">
           {navItems.map((item) => {
-            const active =
-              item.href === "/seller"
-                ? pathname === "/seller" ||
-                  (pathname.startsWith("/seller/crm/") && pathname !== "/seller/crm/new")
-                : pathname.startsWith(item.href);
+            const active = isActive(item.href);
             const Icon = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center gap-0.5 px-4 py-2 text-[10px] font-medium",
-                  active ? "text-[#5856d6]" : "text-[#aeaeb2]"
+                  "flex flex-col items-center gap-0.5 px-6 py-2 text-[10px] font-medium transition-colors",
+                  active ? "text-[#151414]" : "text-[#a8a6a5]"
                 )}
               >
-                <Icon className="h-6 w-6" />
+                <Icon className={cn("h-6 w-6", active && "stroke-[2.5px]")} />
                 {item.label}
               </Link>
             );

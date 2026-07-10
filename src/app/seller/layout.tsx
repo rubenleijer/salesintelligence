@@ -6,9 +6,9 @@ export default function SellerLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f5f3ff] to-[#fbfbfd] pb-24 md:pb-8">
-      {children}
+    <div className="min-h-screen bg-[#f8f7f5] pb-20 md:pb-0">
       <SellerNav />
+      {children}
     </div>
   );
 }
