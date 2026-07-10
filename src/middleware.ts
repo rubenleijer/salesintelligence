@@ -3,7 +3,7 @@ import { updateSession } from "@/lib/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const publicPaths = ["/", "/login", "/register", "/auth", "/api/org"];
+  const publicPaths = ["/", "/login", "/register", "/auth", "/api/org", "/api/health"];
 
   if (publicPaths.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
     const { supabaseResponse } = await updateSession(request);
