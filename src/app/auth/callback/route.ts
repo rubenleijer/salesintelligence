@@ -1,3 +1,4 @@
+import { getRoleHome } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 
@@ -16,12 +17,7 @@ export async function GET(request: Request) {
         .eq("id", (await supabase.auth.getUser()).data.user?.id ?? "")
         .single();
 
-      const home =
-        profile?.role === "COACH"
-          ? "/coach"
-          : profile?.role === "MANAGER"
-            ? "/admin"
-            : "/seller";
+      const home = getRoleHome(profile?.role);
 
       return NextResponse.redirect(`${origin}${home}`);
     }

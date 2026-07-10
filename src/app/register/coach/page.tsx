@@ -37,7 +37,7 @@ export default function RegisterCoachPage() {
       await supabase.from("profiles").update({ role: "COACH", name }).eq("id", data.user.id);
     }
 
-    router.push("/coach/companies/new");
+    router.push("/coach/setup");
   }
 
   return (

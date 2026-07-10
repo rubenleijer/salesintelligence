@@ -58,6 +58,13 @@ export default function CustomerDetailPage() {
     loadCustomer();
   }
 
+  async function deleteCustomer() {
+    if (!confirm("Ta bort den här kunden?")) return;
+    const supabase = createClient();
+    await supabase.from("customers").delete().eq("id", id);
+    router.push("/seller");
+  }
+
   async function uploadContract(file: File) {
     setUploading(true);
     const supabase = createClient();
@@ -80,13 +87,20 @@ export default function CustomerDetailPage() {
 
   return (
     <div className="mx-auto max-w-lg px-5 pt-6 pb-8">
-      <Link href="/seller/crm" className="text-[13px] font-medium text-[#5856d6]">
+      <Link href="/seller" className="text-[13px] font-medium text-[#5856d6]">
         Tillbaka till CRM
       </Link>
 
-      <h1 className="mt-4 text-[24px] font-bold text-[#1d1d1f]">
-        {customer.company_name}
-      </h1>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <h1 className="text-[24px] font-bold text-[#1d1d1f]">{customer.company_name}</h1>
+        <button
+          type="button"
+          onClick={deleteCustomer}
+          className="shrink-0 rounded-full border border-[#ff3b30]/30 px-4 py-1.5 text-[12px] font-medium text-[#ff3b30]"
+        >
+          Ta bort
+        </button>
+      </div>
 
       <div className="mt-6 space-y-4">
         <Field label="Fas (0–4)">
